@@ -1,6 +1,8 @@
 package com.mirakav.ledger_api;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 
 @Entity
 @Table(name = "accounts")
@@ -10,8 +12,13 @@ public class Account {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank
     private String name;
+
+    @NotBlank
+    @Pattern(regexp = "ASSET|EXPENSE|INCOME|LIABILITY|EQUITY")
     private String type;
+
     private String currency = "USD";
 
     @Column(name = "created_at", insertable = false, updatable = false)

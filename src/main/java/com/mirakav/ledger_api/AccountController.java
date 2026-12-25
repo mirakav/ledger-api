@@ -2,6 +2,7 @@ package com.mirakav.ledger_api;
 
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/accounts")
@@ -19,7 +20,7 @@ public class AccountController {
     }
 
     @PostMapping
-    public Account createAccount(@RequestBody Account account) {
+    public Account createAccount(@Valid @RequestBody Account account) {
         return accountRepository.save(account);
     }
 }
