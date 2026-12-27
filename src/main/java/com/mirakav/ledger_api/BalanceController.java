@@ -4,6 +4,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 import java.util.Map;
+import java.util.List;
 
 @RestController
 public class BalanceController {
@@ -36,5 +37,14 @@ public class BalanceController {
                 "debitsCents", debits,
                 "creditsCents", credits,
                 "balanceCents", balance);
+    }
+
+    @GetMapping("/accounts/{id}/entries")
+    public List<Entry> getEntries(@PathVariable Long id) {
+        if (!accountRepository.existsById(id)) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND, "Account " + id + " does not exist");
+        }
+        return entryRepository.findByAccountIdOrderByIdAsc(id);
     }
 }
